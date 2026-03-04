@@ -1,80 +1,83 @@
-
-```markdown
 # ML Model Failure Detection Dashboard
 
-A **Machine Learning Monitoring Dashboard** built using **Streamlit** that detects potential model failures in production by analyzing:
+An interactive **Machine Learning Monitoring Dashboard** built with **Streamlit** to detect potential failures in deployed ML models.
 
-- **Data Drift**
-- **Outliers / Anomalies**
-- **Prediction Confidence**
+The system analyzes incoming data against the training data to identify issues such as **data drift, anomalies, and low prediction confidence**, and computes an overall **Model Reliability Score**.
 
-The system computes a **Model Reliability Score** and provides a visual monitoring dashboard for analyzing the health of machine learning models.
+This project demonstrates how a monitoring layer can be built to maintain the reliability of machine learning models in production.
 
 ---
 
-## Overview
+## Problem Statement
 
-Machine learning models deployed in production can degrade over time due to changes in incoming data. This project provides a **monitoring layer** that helps detect such failures early.
+Machine learning models deployed in production often degrade over time due to changes in real-world data. This phenomenon is known as **model drift**.
 
-The dashboard analyzes incoming datasets against the training dataset and provides:
+Without monitoring, these failures can go unnoticed and lead to poor predictions.
 
-- A **Reliability Gauge**
-- **Drift Detection Alerts**
-- **Outlier Analysis**
-- **Prediction Confidence Score**
-- **Model Health Status**
+This project implements a monitoring system that helps detect such issues by analyzing:
+
+- Data distribution changes
+- Outliers in incoming data
+- Model prediction confidence
 
 ---
 
 ## Features
 
-### Model Reliability Monitoring
-Displays a reliability score derived from multiple indicators:
+### Model Reliability Score
+Calculates an overall reliability score using:
+
 - Drift score
 - Outlier score
 - Prediction confidence
 
-### Drift Detection
-Detects features whose distributions have shifted compared to the training data.
+This score indicates the current health of the deployed model.
+
+### Data Drift Detection
+Detects features whose distributions have changed compared to the training dataset.
 
 ### Outlier Detection
-Identifies anomalies in incoming data using Isolation Forest.
+Identifies anomalies in incoming data using **Isolation Forest**.
 
-### Prediction Confidence Analysis
-Measures the model's average prediction confidence to detect uncertainty.
+### Prediction Confidence Monitoring
+Measures the model’s confidence in its predictions to detect uncertain outputs.
 
-### Interactive Dashboard
-The monitoring results are displayed in an interactive **Streamlit dashboard**.
+### Interactive Monitoring Dashboard
+All monitoring metrics are displayed through a **Streamlit dashboard** including:
+
+- Reliability Gauge
+- Model Health Status
+- Drift Alerts
+- Outlier Analysis
+- Key Model Metrics
 
 ---
 
-## Dashboard Preview
+## Dashboard
 
-The dashboard provides:
+The dashboard provides a quick overview of model health including:
 
-- Reliability gauge
-- Model health status
+- Model reliability gauge
+- Model status (Healthy / Monitor / Critical)
 - Drift detection alerts
-- Outlier analysis
-- Model metrics overview
+- Outlier statistics
+- Model performance metrics
 
 ---
-
 ## Project Structure
 
 ```
-
 ML_Model_Failure_Detection
 │
 ├── app
-│   └── streamlit_app.py
+│   └── streamlit_app.py        # Streamlit dashboard application
 │
 ├── src
-│   ├── preprocessing.py
-│   ├── drift_detection.py
-│   ├── outlier_detection.py
-│   ├── confidence_analysis.py
-│   └── reliability_score.py
+│   ├── preprocessing.py        # Data preprocessing utilities
+│   ├── drift_detection.py      # Data drift detection logic
+│   ├── outlier_detection.py    # Anomaly detection
+│   ├── confidence_analysis.py  # Prediction confidence analysis
+│   └── reliability_score.py    # Reliability score calculation
 │
 ├── data
 │   ├── raw
@@ -85,48 +88,41 @@ ML_Model_Failure_Detection
 │
 ├── requirements.txt
 └── README.md
-
-````
-
+```
 ---
 
 ## Installation
 
-Clone the repository:
+Clone the repository
 
-```bash
 git clone https://github.com/Chandra-16/ML_Model_Failure_Detection.git
+
 cd ML_Model_Failure_Detection
-````
 
-Create a virtual environment:
 
-```bash
+Create a virtual environment
+
 conda create -n ml_monitoring python=3.10
+
 conda activate ml_monitoring
-```
 
-Install dependencies:
 
-```bash
+Install dependencies
+
 pip install -r requirements.txt
-```
 
 ---
 
 ## Running the Application
 
-Start the Streamlit dashboard:
+Start the Streamlit dashboard
 
-```bash
 streamlit run app/streamlit_app.py
-```
 
-The dashboard will open in your browser:
 
-```
+The application will open in your browser at
+
 http://localhost:8501
-```
 
 ---
 
@@ -136,70 +132,59 @@ http://localhost:8501
 2. Upload the **incoming dataset**
 3. Upload the **trained model (.pkl)**
 
-Click **Analyze Model** to generate the monitoring report.
+Click **Analyze Model** to run the monitoring pipeline.
 
-The system will display:
+The system will generate:
 
-* Reliability score
-* Drift alerts
-* Outlier statistics
-* Confidence score
+- Model reliability score
+- Drift detection alerts
+- Outlier analysis
+- Prediction confidence score
 
 ---
 
-## Reliability Score Calculation
+## Reliability Score Formula
 
-The reliability score is computed using:
+The overall reliability score is calculated using:
 
-```
 Reliability Score =
- 0.4 × Drift Score +
- 0.3 × Outlier Score +
- 0.3 × Prediction Confidence
-```
+0.4 × Drift Score +
+0.3 × Outlier Score +
+0.3 × Prediction Confidence
 
-### Interpretation
 
-| Score       | Model Health |
-| ----------- | ------------ |
-| > 0.85      | Healthy      |
-| 0.70 – 0.85 | Monitor      |
-| < 0.70      | Critical     |
+### Score Interpretation
+
+Score > 0.85 → Model Healthy  
+Score 0.70 – 0.85 → Monitor Closely  
+Score < 0.70 → Model Failure Risk
 
 ---
 
 ## Technologies Used
 
-* **Python**
-* **Streamlit**
-* **Scikit-learn**
-* **Pandas**
-* **NumPy**
-* **Plotly**
+Python  
+Streamlit  
+Scikit-learn  
+Pandas  
+NumPy  
+Plotly  
 
 ---
 
 ## Future Improvements
 
-* Feature drift visualizations
-* Time-series monitoring of model health
-* Automated retraining alerts
-* Integration with ML pipelines
+- Feature drift visualization charts
+- Continuous monitoring pipeline
+- Model retraining alerts
+- Integration with MLOps pipelines
+- Time-series tracking of model reliability
 
 ---
 
 ## Author
 
-**M. Prabhath Chandra**
+M. Prabhath Chandra
 
-GitHub:
-[https://github.com/Chandra-16](https://github.com/Chandra-16)
-
----
-
-## License
-
-This project is open-source and available under the MIT License.
-
-```
----
+GitHub  
+https://github.com/Chandra-16
