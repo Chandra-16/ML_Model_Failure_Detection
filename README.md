@@ -64,9 +64,9 @@ The dashboard provides a quick overview of model health including:
 - Model performance metrics
 
 ---
-
 ## Project Structure
 
+```
 ML_Model_Failure_Detection
 │
 ├── app
@@ -88,7 +88,7 @@ ML_Model_Failure_Detection
 │
 ├── requirements.txt
 └── README.md
-
+```
 ---
 
 ## Installation
